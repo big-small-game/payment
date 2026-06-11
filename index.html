@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Payment Record</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#060b19,#0c152b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:15px;
+}
+
+option{
+    color:black;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+#msg{
+    text-align:center;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Payment Record</h2>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <select id="name">
+        <option value="">Select Name</option>
+        <option>Piyush</option>
+        <option>Narender</option>
+        <option>Surender</option>
+        <option>Sita</option>
+        <option>Nitin</option>
+        <option>Other</option>
+    </select>
+
+    <select id="paymentType">
+        <option value="">Payment Type</option>
+        <option>UPI</option>
+        <option>Cash</option>
+    </select>
+
+    <button onclick="saveData()">Save Record</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+
+const SCRIPT_URL = "YOUR_WEBAPP_URL";
+
+async function saveData(){
+
+    const amount = document.getElementById("amount").value;
+    const name = document.getElementById("name").value;
+    const paymentType = document.getElementById("paymentType").value;
+
+    if(!amount || !name || !paymentType){
+        alert("Please fill all fields");
+        return;
+    }
+
+    const response = await fetch(SCRIPT_URL,{
+        method:"POST",
+        body:JSON.stringify({
+            amount,
+            na
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Payment Tracker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#060b19,#0c152b);
+color:white;padding:20px;min-height:100vh
+}
+.container{max-width:1000px;margin:auto}
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:20px;border-radius:18px;margin-bottom:20px
+}
+h1{text-align:center;margin-bottom:15px}
+input,select,button{
+width:100%;padding:12px;margin-top:10px;
+border:none;border-radius:10px
+}
+button{
+background:#3b82f6;color:white;font-weight:bold;cursor:pointer
+}
+.balance{
+font-size:32px;font-weight:bold;text-align:center;color:#f59e0b
+}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid rgba(255,255,255,.2);padding:8px}
+th{background:#1e293b}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h1>Payment Tracker</h1>
+
+<div class="balance">₹ <span id="balance">0</span></div>
+
+<input type="number" id="amount" placeholder="Amount">
+
+<select id="name" onchange="toggleOtherName();loadBalance();">
+<option value="">Select Name</option>
+<option>Piyush</option>
+<option>Narender</option>
+<option>Surender</option>
+<option>Sita</option>
+<option>Nitin</option>
+<option>Other</option>
+</select>
+
+<input type="text" id="otherName" placeholder="Enter Name" style="display:none">
+
+<select id="transactionType" onchange="toggleCreditType()">
+<option value="">Transaction Type</option>
+<option>Credit</option>
+<option>Debit</option>
+</select>
+
+<select id="creditType" style="display:none">
+<option value="">Credit Type</option>
+<option>Salary</option>
+<option>Other</option>
+</select>
+
+<select id="paymentType">
+<option value="">Payment Type</option>
+<option>UPI</option>
+<option>Cash</option>
+</select>
+
+<button onclick="saveRecord()">Save Record</button>
+</div>
+
+<div class="card">
+<h2>Transaction History</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Name</th>
+<th>Amount</th>
+<th>Type</th>
+<th>Credit Type</th>
+<th>Payment</th>
+<th>Balance</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+// PASTE YOUR APPS SCRIPT URL HERE
+const SCRIPT_URL = "PASTE_WEBAPP_URL_HERE";
+
+function toggleOtherName(){
+ document.getElementById("otherName").style.display =
+ document.getElementById("name").value==="Other" ? "block":"none";
+}
+
+function toggleCreditType(){
+ document.getElementById("creditType").style.display =
+ document.getElementById("transactionType").value==="Credit" ? "block":"none";
+}
+
+async function saveRecord(){
+
+ let name=document.getElementById("name").value;
+
+ if(name==="Other"){
+   name=document.getElementById("otherName").value;
+ }
+
+ const payload={
+   amount:document.getElementById("amount").value,
+   name:name,
+   transactionType:document.getElementById("transactionType").value,
+   creditType:document.getElementById("creditType").value,
+   paymentType:document.getElementById("paymentType").value
+ };
+
+ try{
+   const res=await fetch(SCRIPT_URL,{
+      method:"POST",
+      body:JSON.stringify(payload)
+   });
+
+   const data=await res.json();
+   alert("Saved Successfully");
+
+   if(data.balance!==undefined){
+      document.getElementById("balance").innerText=data.balance;
+   }
+
+   loadRecords();
+
+ }catch(e){
+   alert("Check Apps Script URL");
+ }
+}
+
+async function loadRecords(){
+
+ if(SCRIPT_URL==="https://script.google.com/macros/s/AKfycbzMuHGx4TANRBvcgY1wi2f7gWtaKlhhVhoMX_kuwXK6xBpnofdY3jS58dSQBVpcTJNB/exec") return;
+
+ try{
+ const res=await fetch(SCRIPT_URL);
+ const data=await res.json();
+
+ const tbody=document.getElementById("records");
+ tbody.innerHTML="";
+
+ for(let i=1;i<data.length;i++){
+
+ tbody.innerHTML += `
+ <tr>
+ <td>${data[i][0]}</td>
+ <td>${data[i][1]}</td>
+ <td>${data[i][2]}</td>
+ <td>${data[i][3]}</td>
+ <td>${data[i][4]}</td>
+ <td>${data[i][5]}</td>
+ <td>${data[i][6]}</td>
+ </tr>`;
+ }
+ }catch(err){}
+}
+
+function loadBalance(){}
+
+loadRecords();
+</script>
+</body>
+</html>
+me,
+            paymentType
+        })
+    });
+
+    const result = await response.json();
+
+    if(result.status==="success"){
+        document.getElementById("msg").innerHTML =
+        "✅ Record Saved";
+
+        document.getElementById("amount").value="";
+        document.getElementById("name").value="";
+        document.getElementById("paymentType").value="";
+    }
+}
+
+</script>
+
+</body>
+</html>
